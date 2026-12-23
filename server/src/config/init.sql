@@ -29,21 +29,21 @@ CREATE TABLE public.products (
 );
 
 CREATE TABLE public.cart(
-    cart_id SERIAL PRIMARY KEY,
-    user_id NOT NULL
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER UNIQUE NOT NULL
     REFERENCES public.users(user_id)
     ON DELETE SET NULL
-)
+);
 
 CREATE TABLE public.cart_item(
     id SERIAL PRIMARY KEY,
     cart_id INTEGER NOT NULL
-    REFERENCES public.cart(cart_id),
+    REFERENCES public.cart(id) ON DELETE CASCADE,
     product_id INTEGER NOT NULL 
-    REFERENCES public.product(product_id),
-    quantity INTEGER NOT NULL check(quantity>0)
-    UNIQUE(cart_id,product_id)
-)
+    REFERENCES public.products(product_id) ON DELETE SET NULL,
+    quantity INTEGER NOT NULL CHECK (quantity > 0),
+    UNIQUE(cart_id, product_id)
+);
 
 CREATE TABLE public.orders (
   order_id SERIAL PRIMARY KEY,

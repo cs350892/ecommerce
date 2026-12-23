@@ -1,4 +1,4 @@
-import { query } from "../config";
+import { query } from "../config/index.js";
 
 export const isValidTokenDb = async ({
     token, email, curDate
@@ -48,3 +48,5 @@ export const deleteResetToken = async (curDate) => {
     )
     return true;
 }
+
+export { deleteResetToken as deleteResetTokenDb };

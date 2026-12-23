@@ -1,4 +1,4 @@
-import { logger } from "../utils/logger";
+import { logger } from "../utils/logger.js";
 
 class apiError extends Error {
     constructor(statusCode, message) {
@@ -17,4 +17,4 @@ const handleError = (err, req, res, next) => {
     })
 }
 
-export { apiError, handleError }
+export { apiError, apiError as ErrorHandler, handleError }
