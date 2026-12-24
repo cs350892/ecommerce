@@ -7,9 +7,9 @@ export const isValidTokenDb = async ({
     const { rows } = await query(
         `SELECT EXISTS (
        SELECT * FROM "resetTokens" 
-       WHERE token = $1 and expiration > $3 AND 
-       used=$4 
-        )`
+       WHERE token = $1 AND email = $2 AND expiration > $3 AND 
+       used = $4 
+        )`,
         [token, email, curDate, false]
     );
     return rows[0].exists;
@@ -23,8 +23,8 @@ export const createResetTokenDb = async ({
 
     await query(
         `INSERT INTO "resetTokens" (email,expiration,token)
-        VALUES($1,$2,$3),
-        `
+        VALUES($1,$2,$3)`,
+        [email, expireDate, token]
     );
     return true;
 }
@@ -32,7 +32,7 @@ export const createResetTokenDb = async ({
 
 export const setTokenStatusDb = async (email) => {
     await query(
-        ` UPDATE "resetToken" SET used=$1  WHERE email=$2`,
+        ` UPDATE "resetTokens" SET used=$1  WHERE email=$2`,
         [true, email]
     )
     return true;
@@ -42,7 +42,7 @@ export const deleteResetToken = async (curDate) => {
     await query(
 
         `
-        DELETE FROM "resetToken" WHERE expiration >=$1
+        DELETE FROM "resetTokens" WHERE expiration >=$1
         `,
         [curDate]
     )
