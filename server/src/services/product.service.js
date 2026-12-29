@@ -6,6 +6,7 @@ import {
     updateProductDb,
     deleteProductdDb
 } from "../db/product.db.js";
+import { createProductReviewDb, getReviewsDb } from "../db/review.db.js";
 import { ErrorHandler } from "../helpers/error.js";
 
 export const getAllProducts = async (page = 1) => {
@@ -61,4 +62,22 @@ export const deleteProduct = async (id) => {
         throw new ErrorHandler(404, "product not found");
     }
     return deleted;
+}
+
+export const getProductReviews = async (productId) => {
+    return getReviewsDb(productId)
+};
+
+export const createProductReview = async ({
+    userId,
+    productId,
+    content,
+    rating
+}) => {
+
+    if (!content || !rating) {
+        throw new ErrorHandler(400, "Content and rating are required")
+    }
+
+    return createProductReviewDb({ userId, productId, content, rating })
 }

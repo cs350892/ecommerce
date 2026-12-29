@@ -43,6 +43,23 @@ export const deleteProduct = async (req, res) => {
     })
 }
 
+export const getProductReviews = async (req, res) => {
+    const reviews = await productService.getProductReviews(req.params.id);
+    res.status(200).json(reviews);
+}
+
+export const createProductReview = async (req, res) => {
+
+    const review = await productService.createProductReview({
+        userId: req.user.id,
+        productId: req.params.id,
+        ...req.body
+    });
+
+    res.status(201).json(review)
+
+
+}
 
 
 

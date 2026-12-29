@@ -83,3 +83,4 @@ export const deleteProductdDb = async (id) => {
     )
     return product[0];
 }
+
